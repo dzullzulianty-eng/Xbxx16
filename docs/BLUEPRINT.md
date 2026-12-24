@@ -115,6 +115,20 @@ Kaca adalah mesh terpisah di dalam lubang dinding, bukan tekstur yang menutup bi
 - Jalur servis belakang sejajar dengan D14 dan pintu gudang.
 - Pepohonan diletakkan di tepi lahan agar tidak menutup pintu, jendela, atau jalur berjalan.
 
+## 7. Dinding pembatas dan penutupan ruangan
+
+Selain empat dinding luar, blokout memiliki segmen dinding interior untuk menutup setiap batas zona yang menghadap ke zona lain atau ke area servis:
+
+- `LIVING-BACK`: menutup sisi belakang ruang tamu.
+- `STAIRS-BACK`: menutup sisi belakang area tangga.
+- `DINING-REAR`: memisahkan ruang makan dari koridor belakang dan area servis.
+- `FOYER-HALL`: membatasi foyer dan lorong utama, dengan bukaan D04.
+- `LIVING-FOYER` dan `FOYER-STAIRS`: memisahkan ruang tamu/foyer dan foyer/area tangga.
+- `GRANDMA-HALL`, `CHILD-HALL`, `HALL-EAST-PASSAGE`, dan `HALL-REAR-PASSAGE`: membatasi kamar dan lorong utama.
+- `EAST-PASSAGE-ROOMS`, `BATH-DINING`, `EAST-PASSAGE-REAR`, `REAR-PASSAGE-PANTRY`, dan `PANTRY-KITCHEN`: membatasi lorong servis, kamar mandi, ruang makan, pantry, dan dapur.
+
+Setiap bukaan pintu/jendela dibuat dengan memecah bidang dinding menjadi segmen kiri/kanan dan bawah/atas. Dengan cara ini bukaan adalah lubang geometri yang nyata, bukan gambar pintu di atas dinding yang utuh.
+
 ## 7. Pemeriksaan otomatis saat aplikasi berjalan
 
 `auditLayout()` memeriksa:
@@ -127,7 +141,7 @@ Kaca adalah mesh terpisah di dalam lubang dinding, bukan tekstur yang menutup bi
 Tahap 01 adalah blockout struktur. Furnitur, detail horror, collision karakter, dan AI Nenek Ratmi belum termasuk.
 
 
-## 8. Struktur lantai dua — dek dan lubang tangga
+## 9. Struktur lantai dua — dek dan lubang tangga
 
 Tahap 01 menambahkan dek lantai dua sebagai pemeriksaan hubungan tangga. Dek berada pada elevasi lantai +3,20 m (permukaan atas). Bagian dek dibagi menjadi tiga bidang agar lubang tangga tetap terbuka:
 
