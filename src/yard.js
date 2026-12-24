@@ -124,7 +124,7 @@ export function buildYard(scene) {
 
   // A compact dirt path leads from the front door to the gate.
   addBox(root, [1.55, 0.035, 6.2], [0, -0.125, 10.0], dirtMat, "front-dirt-path");
-  addBox(root, [1.25, 0.025, 2.8], [0, -0.115, -8.25], dirtMat, "rear-service-path");
+  addBox(root, [1.25, 0.025, 3.7], [7.0, -0.115, -8.85], dirtMat, "rear-service-path");
 
   // Fence perimeter. The south side intentionally leaves a 2.6 m vehicle/person gate gap.
   addFenceSegment(root, "x", -13, -15, 15, fenceMat, postMat);
