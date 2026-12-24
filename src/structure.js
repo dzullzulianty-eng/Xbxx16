@@ -305,7 +305,7 @@ function addUpperFloor(group) {
   // The open rectangle between X=3.15..7.46 and Z=2.15..6.875 is the stairwell.
   box(upperGroup, [17.75, deckThickness, 9.025], [0, deckY, (-6.875 + 2.15) / 2], deckMat, "upper-deck-rear");
   box(upperGroup, [12.025, deckThickness, 4.725], [(-8.875 + 3.15) / 2, deckY, (2.15 + 6.875) / 2], deckMat, "upper-deck-front-west");
-  box(upperGroup, [1.415, deckThickness, 4.725], [(7.46 + 8.875) / 2, deckY, (2.15 + 6.875) / 2], deckMat, "upper-deck-east-landing-corridor");
+  box(upperGroup, [1.555, deckThickness, 4.725], [(7.32 + 8.875) / 2, deckY, (2.15 + 6.875) / 2], deckMat, "upper-deck-east-landing-corridor");
 
   // Guard rails protect the exposed sides of the stair opening. The east edge stays open
   // so the final step can meet the upper landing corridor.
