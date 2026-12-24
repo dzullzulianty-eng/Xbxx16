@@ -227,7 +227,6 @@ function addStairs(group) {
     const h = 1.6 + rise * (i + 1);
     box(stairGroup, [tread, h - 1.6, stairWidth], [startX2 + (i + 0.5) * tread, 1.6 + (h - 1.6) / 2, secondZ], MATERIALS.stair, "stair-flight-b-" + (i + 1));
   }
-  box(stairGroup, [1.25, 0.16, 1.4], [7.45, 3.14, secondZ], MATERIALS.stair, "stair-upper-landing");
 
   const railMat = new THREE.MeshStandardMaterial({ color: 0x30271e, roughness: 0.9 });
   const postGeo = new THREE.CylinderGeometry(0.035, 0.045, 0.86, 8);
@@ -294,6 +293,45 @@ function addRoof(group) {
   return roofGroup;
 }
 
+
+function addUpperFloor(group) {
+  const upperGroup = new THREE.Group();
+  upperGroup.name = "upperFloorGroup";
+  const deckMat = new THREE.MeshStandardMaterial({ color: 0x53412f, roughness: 0.94 });
+  const deckThickness = 0.18;
+  const deckY = 3.11;
+
+  // Rear deck, front-west deck, and the east-side landing corridor.
+  // The open rectangle between X=3.15..7.46 and Z=2.15..6.875 is the stairwell.
+  box(upperGroup, [17.75, deckThickness, 9.025], [0, deckY, (-6.875 + 2.15) / 2], deckMat, "upper-deck-rear");
+  box(upperGroup, [12.025, deckThickness, 4.725], [(-8.875 + 3.15) / 2, deckY, (2.15 + 6.875) / 2], deckMat, "upper-deck-front-west");
+  box(upperGroup, [1.415, deckThickness, 4.725], [(7.46 + 8.875) / 2, deckY, (2.15 + 6.875) / 2], deckMat, "upper-deck-east-landing-corridor");
+
+  // Guard rails protect the exposed sides of the stair opening. The east edge stays open
+  // so the final step can meet the upper landing corridor.
+  const railMat = new THREE.MeshStandardMaterial({ color: 0x30271e, roughness: 0.92 });
+  const postGeo = new THREE.CylinderGeometry(0.035, 0.04, 1.0, 8);
+  const addPost = (x, z) => {
+    const post = new THREE.Mesh(postGeo, railMat);
+    post.position.set(x, 3.72, z);
+    post.castShadow = true;
+    upperGroup.add(post);
+  };
+
+  for (let z = 2.35; z <= 6.7; z += 0.72) addPost(3.2, z);
+  for (let x = 3.2; x <= 7.25; x += 0.78) {
+    addPost(x, 2.25);
+    addPost(x, 6.78);
+  }
+  box(upperGroup, [0.09, 0.1, 4.45], [3.2, 4.18, 4.52], railMat, "upper-stair-rail-west");
+  box(upperGroup, [4.15, 0.1, 0.09], [5.22, 4.18, 2.25], railMat, "upper-stair-rail-north");
+  box(upperGroup, [4.15, 0.1, 0.09], [5.22, 4.18, 6.78], railMat, "upper-stair-rail-south");
+
+  upperGroup.visible = false;
+  group.add(upperGroup);
+  return upperGroup;
+}
+
 export function buildHouse(scene) {
   const root = new THREE.Group();
   root.name = "old-house";
@@ -329,6 +367,7 @@ export function buildHouse(scene) {
 
   root.add(roomFloors, interiorWalls, exteriorWalls, openingDetails, doors, labels);
   addStairs(root);
+  const upperFloorGroup = addUpperFloor(root);
   const roofGroup = addRoof(root);
 
   // Small structural sill at the base of the exterior walls.
@@ -339,5 +378,5 @@ export function buildHouse(scene) {
   box(root, [0.28, 0.22, 14.0], [9.0, -0.02, 0], plinthMat, "east-stone-plinth");
 
   scene.add(root);
-  return { root, roofGroup, exteriorWalls, interiorWalls, labels, doors, doorPivots };
+  return { root, roofGroup, upperFloorGroup, exteriorWalls, interiorWalls, labels, doors, doorPivots };
 }
