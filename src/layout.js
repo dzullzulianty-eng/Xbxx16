@@ -66,29 +66,33 @@ export const OPENINGS = Object.freeze([
 ]);
 
 export const WALLS = Object.freeze([
+  // Exterior envelope. Openings are cut from these wall runs.
   { id: "EXT-SOUTH", axis: "x", coord: 7, start: -9, end: 9, exterior: true, openingIds: ["D01", "W01", "W02"] },
   { id: "EXT-NORTH", axis: "x", coord: -7, start: -9, end: 9, exterior: true, openingIds: ["D14", "W03"] },
   { id: "EXT-WEST", axis: "z", coord: -9, start: -7, end: 7, exterior: true, openingIds: ["W04", "W05", "W06"] },
   { id: "EXT-EAST", axis: "z", coord: 9, start: -7, end: 7, exterior: true, openingIds: ["W07", "W08", "W09", "W10"] },
 
+  // Front row enclosure and foyer access.
   { id: "LIVING-BACK", axis: "x", coord: 2.15, start: -8.875, end: -3.0, openingIds: [] },
   { id: "STAIRS-BACK", axis: "x", coord: 2.15, start: 3.0, end: 8.875, openingIds: [] },
-  { id: "DINING-REAR", axis: "x", coord: -2.45, start: 4.35, end: 8.875, openingIds: [] },
-  { id: "LIVING-FOYER", axis: "z", coord: -3, start: 2.15, end: 6.75, openingIds: ["D02"] },
-  { id: "FOYER-STAIRS", axis: "z", coord: 3, start: 2.15, end: 6.75, openingIds: ["D03"] },
+  { id: "LIVING-FOYER", axis: "z", coord: -3, start: 2.15, end: 6.875, openingIds: ["D02"] },
+  { id: "FOYER-STAIRS", axis: "z", coord: 3, start: 2.15, end: 6.875, openingIds: ["D03"] },
   { id: "FOYER-HALL", axis: "x", coord: 2.15, start: -3, end: 3, openingIds: ["D04"] },
 
-  { id: "GRANDMA-HALL", axis: "z", coord: -1.35, start: -2.35, end: 1.95, openingIds: ["D05"] },
-  { id: "HALL-EAST-PASSAGE", axis: "z", coord: 1.35, start: -2.35, end: 1.95, openingIds: ["D06"] },
-  { id: "EAST-PASSAGE-ROOMS", axis: "z", coord: 4.35, start: -2.35, end: 1.95, openingIds: ["D07", "D08"] },
-  { id: "BATH-DINING", axis: "x", coord: -0.15, start: 4.35, end: 8.75, openingIds: [] },
+  // Middle room row and connecting corridors.
+  { id: "GRANDMA-HALL", axis: "z", coord: -1.35, start: -2.45, end: 2.15, openingIds: ["D05"] },
+  { id: "HALL-EAST-PASSAGE", axis: "z", coord: 1.35, start: -2.45, end: 2.15, openingIds: ["D06"] },
+  { id: "EAST-PASSAGE-ROOMS", axis: "z", coord: 4.35, start: -2.45, end: 2.15, openingIds: ["D07", "D08"] },
+  { id: "BATH-DINING", axis: "x", coord: -0.15, start: 4.35, end: 8.875, openingIds: [] },
 
-  { id: "WEST-BEDROOM-SEPARATOR", axis: "x", coord: -2.45, start: -8.75, end: -1.35, openingIds: [] },
-  { id: "EAST-PASSAGE-REAR", axis: "x", coord: -2.45, start: 1.35, end: 4.25, openingIds: ["D09"] },
-  { id: "CHILD-HALL", axis: "z", coord: -1.35, start: -6.75, end: -2.55, openingIds: ["D10"] },
-  { id: "HALL-REAR-PASSAGE", axis: "z", coord: 1.35, start: -6.75, end: -2.55, openingIds: ["D11"] },
-  { id: "REAR-PASSAGE-PANTRY", axis: "z", coord: 3.1, start: -6.75, end: -2.55, openingIds: ["D12"] },
-  { id: "PANTRY-KITCHEN", axis: "z", coord: 5.4, start: -6.75, end: -2.55, openingIds: ["D13"] }
+  // Rear bedroom/service divider and service-room enclosure.
+  { id: "WEST-BEDROOM-SEPARATOR", axis: "x", coord: -2.45, start: -8.875, end: -1.35, openingIds: [] },
+  { id: "EAST-PASSAGE-REAR", axis: "x", coord: -2.45, start: 1.35, end: 4.35, openingIds: ["D09"] },
+  { id: "DINING-REAR", axis: "x", coord: -2.45, start: 4.35, end: 8.875, openingIds: [] },
+  { id: "CHILD-HALL", axis: "z", coord: -1.35, start: -6.875, end: -2.45, openingIds: ["D10"] },
+  { id: "HALL-REAR-PASSAGE", axis: "z", coord: 1.35, start: -6.875, end: -2.45, openingIds: ["D11"] },
+  { id: "REAR-PASSAGE-PANTRY", axis: "z", coord: 3.1, start: -6.875, end: -2.45, openingIds: ["D12"] },
+  { id: "PANTRY-KITCHEN", axis: "z", coord: 5.4, start: -6.875, end: -2.45, openingIds: ["D13"] }
 ]);
 
 export const ROOM_CONNECTIONS = Object.freeze([
