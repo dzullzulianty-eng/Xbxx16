@@ -125,3 +125,19 @@ Kaca adalah mesh terpisah di dalam lubang dinding, bukan tekstur yang menutup bi
 5. Seluruh zona dapat dicapai dari node halaman melalui graf koneksi pintu.
 
 Tahap 01 adalah blockout struktur. Furnitur, detail horror, collision karakter, dan AI Nenek Ratmi belum termasuk.
+
+
+## 8. Struktur lantai dua — dek dan lubang tangga
+
+Tahap 01 menambahkan dek lantai dua sebagai pemeriksaan hubungan tangga. Dek berada pada elevasi lantai +3,20 m (permukaan atas). Bagian dek dibagi menjadi tiga bidang agar lubang tangga tetap terbuka:
+
+- Dek belakang: membentang di sisi utara rumah.
+- Dek depan-barat: membentang di sisi barat area tangga.
+- Koridor bordes timur: bidang sempit di sisi timur, tempat anak tangga terakhir bertemu lantai atas.
+- Lubang tangga berada kira-kira pada X = 3,15…7,46 m dan Z = 2,15…6,875 m.
+- Sisi timur lubang dibiarkan terbuka untuk akses dari anak tangga terakhir ke koridor atas.
+- Pagar pengaman dipasang pada sisi barat, utara, dan selatan lubang.
+
+Dek lantai dua disembunyikan secara default agar inspeksi lantai dasar tetap jelas. Gunakan tombol **Lantai atas** untuk menampilkannya. Ruangan lantai dua (kamar keluarga, ruang penyimpanan dan loteng) belum dibangun pada Stage 01.
+
+Tangga menggunakan 18 kenaikan dengan elevasi total 3,20 m. Anak tangga terakhir berakhir pada X = 7,32 m; tepi koridor dek dimulai di X = 7,32 m sehingga tidak ada celah horizontal pada sambungan tersebut.
