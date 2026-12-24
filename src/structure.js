@@ -96,7 +96,7 @@ function addOpeningFrame(group, opening, thickness) {
   }
 }
 
-function addDoor(group, opening) {
+function addDoor(group, opening, wallThickness) {
   const pivot = new THREE.Group();
   const depth = 0.065;
   const height = opening.height;
@@ -132,7 +132,7 @@ function addDoor(group, opening) {
   pivot.add(knob);
 
   group.add(pivot);
-  addOpeningFrame(group, opening, opening.axis === "x" ? HOUSE.exteriorWallThickness : HOUSE.interiorWallThickness);
+  addOpeningFrame(group, opening, wallThickness);
   return pivot;
 }
 
@@ -355,11 +355,16 @@ export function buildHouse(scene) {
 
   const doorPivots = [];
   for (const opening of OPENINGS) {
+    const ownerWall = WALLS.find((wall) => wall.openingIds.includes(opening.id));
+    const wallThickness = ownerWall?.exterior
+      ? HOUSE.exteriorWallThickness
+      : HOUSE.interiorWallThickness;
+
     if (opening.kind === "door") {
-      const pivot = addDoor(doors, opening);
+      const pivot = addDoor(doors, opening, wallThickness);
       doorPivots.push(pivot);
     } else {
-      addWindow(openingDetails, opening, true);
+      addWindow(openingDetails, opening, Boolean(ownerWall?.exterior));
     }
   }
 
