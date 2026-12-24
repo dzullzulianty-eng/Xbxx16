@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101510" />
+  <meta name="description" content="Prototype 3D struktur rumah tua Nenek Ratmi di Hutan Wanasetra." />
+  <title>Rumah Terakhir — Structural Blockout</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <div id="viewport" aria-label="Tampilan 3D rumah horror"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="eyebrow">HUTAN WANASETRA · ENVIRONMENT BUILD</span>
+        <h1>RUMAH TERAKHIR</h1>
+        <p>Struktur Rumah Nenek Ratmi · Stage 01</p>
+      </div>
+      <div class="status">
+        <span class="status-dot"></span>
+        <span>STRUCTURAL BLOCKOUT</span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Kontrol tampilan">
+      <button id="roofToggle" class="tool-button active" type="button">Atap: ON</button>
+      <button id="wallToggle" class="tool-button" type="button">Dinding: Normal</button>
+      <button id="topToggle" class="tool-button" type="button">Tampak atas</button>
+      <button id="labelToggle" class="tool-button active" type="button">Label ruang: ON</button>
+      <button id="resetView" class="tool-button" type="button">Reset kamera</button>
+    </section>
+
+    <aside class="info-panel">
+      <div class="panel-heading">INSPEKSI BANGUNAN</div>
+      <div class="stat-grid">
+        <div><span>Rumah</span><strong>18 × 14 m</strong></div>
+        <div><span>Dinding</span><strong>3,2 m</strong></div>
+        <div><span>Halaman</span><strong>30 × 26 m</strong></div>
+        <div><span>Skala</span><strong>1 unit = 1 m</strong></div>
+      </div>
+      <p class="hint">Seret untuk memutar · Cubit untuk zoom · Ketuk daun pintu untuk membuka / menutup.</p>
+      <p id="loadStatus" class="load-status">Memuat struktur…</p>
+    </aside>
+
+    <div class="compass" aria-hidden="true">
+      <span class="north">UTARA ↑</span>
+      <span class="south">SELATAN ↓</span>
+    </div>
+
+    <div id="errorPanel" class="error-panel" role="alert" hidden>
+      <strong>3D tidak dapat dimuat.</strong>
+      <span id="errorMessage">Periksa koneksi internet dan dukungan WebGL browser.</span>
+    </div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
