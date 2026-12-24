@@ -74,6 +74,18 @@ function auditLayout() {
   const validNodes = new Set([...roomIds, "yard"]);
   const doorIds = new Set(OPENINGS.filter((opening) => opening.kind === "door").map((opening) => opening.id));
   const errors = [];
+  const requiredWallIds = [
+    "EXT-SOUTH", "EXT-NORTH", "EXT-WEST", "EXT-EAST",
+    "LIVING-BACK", "STAIRS-BACK", "DINING-REAR",
+    "LIVING-FOYER", "FOYER-STAIRS", "FOYER-HALL",
+    "GRANDMA-HALL", "HALL-EAST-PASSAGE", "EAST-PASSAGE-ROOMS",
+    "BATH-DINING", "WEST-BEDROOM-SEPARATOR", "EAST-PASSAGE-REAR",
+    "CHILD-HALL", "HALL-REAR-PASSAGE", "REAR-PASSAGE-PANTRY", "PANTRY-KITCHEN"
+  ];
+  const wallIds = new Set(WALLS.map((wall) => wall.id));
+  for (const wallId of requiredWallIds) {
+    if (!wallIds.has(wallId)) errors.push("Segmen dinding wajib tidak ditemukan: " + wallId);
+  }
 
   for (const room of ROOMS) {
     if (!(room.x2 > room.x1 && room.z2 > room.z1)) errors.push("Ukuran ruangan tidak valid: " + room.id);
@@ -97,11 +109,12 @@ function auditLayout() {
 
   // Every opening must belong to one wall segment with matching orientation and coordinates.
   for (const opening of OPENINGS) {
-    const wall = WALLS.find((candidate) => candidate.openingIds.includes(opening.id));
-    if (!wall) {
-      errors.push("Bukaan tidak terpasang pada dinding: " + opening.id);
+    const owners = WALLS.filter((candidate) => candidate.openingIds.includes(opening.id));
+    if (owners.length !== 1) {
+      errors.push("Bukaan harus dimiliki tepat satu segmen dinding: " + opening.id);
       continue;
     }
+    const wall = owners[0];
     if (wall.axis !== opening.axis || Math.abs(wall.coord - opening.wall) > 0.001) {
       errors.push("Orientasi / koordinat bukaan tidak cocok: " + opening.id);
     }
@@ -165,7 +178,7 @@ function init() {
     console.warn("Layout audit:", audit.errors);
     loadStatus.textContent = "Peringatan denah: " + audit.errors.length + " pemeriksaan perlu dilihat.";
   } else {
-    loadStatus.textContent = `Lulus audit · ${audit.totalRooms} ruang/zona · ${audit.totalDoorCount} pintu · ${audit.totalWindowCount} jendela`;
+    loadStatus.textContent = `Lulus audit · ${audit.reachableRooms}/${audit.totalRooms} zona · ${audit.totalDoorCount} pintu · ${audit.totalWindowCount} jendela`;
   }
 
   console.info("Rumah Terakhir layout audit", {
