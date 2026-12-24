@@ -71,6 +71,9 @@ export const WALLS = Object.freeze([
   { id: "EXT-WEST", axis: "z", coord: -9, start: -7, end: 7, exterior: true, openingIds: ["W04", "W05", "W06"] },
   { id: "EXT-EAST", axis: "z", coord: 9, start: -7, end: 7, exterior: true, openingIds: ["W07", "W08", "W09", "W10"] },
 
+  { id: "LIVING-BACK", axis: "x", coord: 2.15, start: -8.875, end: -3.0, openingIds: [] },
+  { id: "STAIRS-BACK", axis: "x", coord: 2.15, start: 3.0, end: 8.875, openingIds: [] },
+  { id: "DINING-REAR", axis: "x", coord: -2.45, start: 4.35, end: 8.875, openingIds: [] },
   { id: "LIVING-FOYER", axis: "z", coord: -3, start: 2.15, end: 6.75, openingIds: ["D02"] },
   { id: "FOYER-STAIRS", axis: "z", coord: 3, start: 2.15, end: 6.75, openingIds: ["D03"] },
   { id: "FOYER-HALL", axis: "x", coord: 2.15, start: -3, end: 3, openingIds: ["D04"] },
