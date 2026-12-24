@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { buildHouse } from "./structure.js";
 import { buildYard } from "./yard.js";
-import { HOUSE, ROOMS, OPENINGS, ROOM_CONNECTIONS, getRoomArea } from "./layout.js";
+import { HOUSE, ROOMS, WALLS, OPENINGS, ROOM_CONNECTIONS, getRoomArea } from "./layout.js";
 
 const viewport = document.getElementById("viewport");
 const loadStatus = document.getElementById("loadStatus");
@@ -45,11 +45,8 @@ function makeScene() {
   controls.maxPolarAngle = Math.PI / 2.02;
   controls.screenSpacePanning = true;
 
-  const hemisphere = new THREE.HemisphereLight(0xc8d3c0, 0x25251f, 1.8);
-  scene.add(hemisphere);
-
-  const ambient = new THREE.AmbientLight(0xe1d8c3, 0.58);
-  scene.add(ambient);
+  scene.add(new THREE.HemisphereLight(0xc8d3c0, 0x25251f, 1.8));
+  scene.add(new THREE.AmbientLight(0xe1d8c3, 0.58));
 
   const sun = new THREE.DirectionalLight(0xf1dfbd, 2.3);
   sun.position.set(-10, 18, 12);
@@ -74,6 +71,7 @@ function makeScene() {
 
 function auditLayout() {
   const roomIds = new Set(ROOMS.map((room) => room.id));
+  const validNodes = new Set([...roomIds, "yard"]);
   const doorIds = new Set(OPENINGS.filter((opening) => opening.kind === "door").map((opening) => opening.id));
   const errors = [];
 
@@ -84,10 +82,61 @@ function auditLayout() {
     }
   }
 
+  // Room rectangles must not overlap; shared edges are allowed.
+  for (let i = 0; i < ROOMS.length; i++) {
+    for (let j = i + 1; j < ROOMS.length; j++) {
+      const a = ROOMS[i];
+      const b = ROOMS[j];
+      const overlapX = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1);
+      const overlapZ = Math.min(a.z2, b.z2) - Math.max(a.z1, b.z1);
+      if (overlapX > 0.01 && overlapZ > 0.01) {
+        errors.push("Ruangan saling tumpang tindih: " + a.id + " / " + b.id);
+      }
+    }
+  }
+
+  // Every opening must belong to one wall segment with matching orientation and coordinates.
+  for (const opening of OPENINGS) {
+    const wall = WALLS.find((candidate) => candidate.openingIds.includes(opening.id));
+    if (!wall) {
+      errors.push("Bukaan tidak terpasang pada dinding: " + opening.id);
+      continue;
+    }
+    if (wall.axis !== opening.axis || Math.abs(wall.coord - opening.wall) > 0.001) {
+      errors.push("Orientasi / koordinat bukaan tidak cocok: " + opening.id);
+    }
+    const left = opening.center - opening.width / 2;
+    const right = opening.center + opening.width / 2;
+    if (left < wall.start - 0.001 || right > wall.end + 0.001) {
+      errors.push("Bukaan melewati batas dinding: " + opening.id);
+    }
+  }
+
+  // Build an undirected room graph and ensure all rooms can be reached from the front gate.
+  const adjacency = new Map([...validNodes].map((node) => [node, []]));
   for (const [from, to, doorId] of ROOM_CONNECTIONS) {
     if (!doorIds.has(doorId)) errors.push("Pintu koneksi tidak ditemukan: " + doorId);
-    if (from !== "yard" && from !== "kitchen" && !roomIds.has(from)) errors.push("Ruang asal tidak dikenal: " + from);
-    if (to !== "yard" && to !== "foyer" && !roomIds.has(to)) errors.push("Ruang tujuan tidak dikenal: " + to);
+    if (!validNodes.has(from)) errors.push("Node asal tidak dikenal: " + from);
+    if (!validNodes.has(to)) errors.push("Node tujuan tidak dikenal: " + to);
+    if (adjacency.has(from) && adjacency.has(to)) {
+      adjacency.get(from).push(to);
+      adjacency.get(to).push(from);
+    }
+  }
+
+  const visited = new Set(["yard"]);
+  const queue = ["yard"];
+  while (queue.length) {
+    const current = queue.shift();
+    for (const next of adjacency.get(current) || []) {
+      if (!visited.has(next)) {
+        visited.add(next);
+        queue.push(next);
+      }
+    }
+  }
+  for (const node of validNodes) {
+    if (!visited.has(node)) errors.push("Ruang tidak dapat dicapai dari halaman: " + node);
   }
 
   const totalDoorCount = OPENINGS.filter((opening) => opening.kind === "door").length;
@@ -95,12 +144,17 @@ function auditLayout() {
   if (totalDoorCount !== 14) errors.push("Jumlah pintu berubah dari spesifikasi 14.");
   if (totalWindowCount !== 10) errors.push("Jumlah jendela berubah dari spesifikasi 10.");
 
-  return { errors, totalDoorCount, totalWindowCount };
+  return {
+    errors,
+    totalDoorCount,
+    totalWindowCount,
+    reachableRooms: visited.size - 1,
+    totalRooms: ROOMS.length
+  };
 }
 
 function init() {
   const { scene, camera, renderer, controls } = makeScene();
-
   const yard = buildYard(scene);
   const house = buildHouse(scene);
 
@@ -111,7 +165,7 @@ function init() {
     console.warn("Layout audit:", audit.errors);
     loadStatus.textContent = "Peringatan denah: " + audit.errors.length + " pemeriksaan perlu dilihat.";
   } else {
-    loadStatus.textContent = `Struktur termuat · ${ROOMS.length} ruang/zona · ${audit.totalDoorCount} pintu · ${audit.totalWindowCount} jendela`;
+    loadStatus.textContent = `Lulus audit · ${audit.totalRooms} ruang/zona · ${audit.totalDoorCount} pintu · ${audit.totalWindowCount} jendela`;
   }
 
   console.info("Rumah Terakhir layout audit", {
@@ -119,6 +173,7 @@ function init() {
     roomAndPassageNetArea: Number(totalArea.toFixed(2)) + " m²",
     doors: audit.totalDoorCount,
     windows: audit.totalWindowCount,
+    reachableRooms: audit.reachableRooms + "/" + audit.totalRooms,
     connections: ROOM_CONNECTIONS.length,
     errors: audit.errors
   });
@@ -247,7 +302,7 @@ function init() {
     renderer.dispose();
   }, { once: true });
 
-  // Expose read-only diagnostics for browser console inspection.
+  // Read-only diagnostics for browser console inspection.
   window.__RUMAH_TERAKHIR__ = Object.freeze({
     house,
     yard,
