@@ -163,9 +163,7 @@ function makeRoomLabel(room) {
   const context = canvas.getContext("2d");
   context.clearRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = "rgba(13, 18, 14, 0.78)";
-  context.beginPath();
-  context.roundRect(8, 8, 496, 112, 18);
-  context.fill();
+  context.fillRect(8, 8, 496, 112);
   context.fillStyle = "#e5e7d5";
   context.textAlign = "center";
   context.textBaseline = "middle";
@@ -184,7 +182,7 @@ function makeRoomLabel(room) {
 function addFloor(group) {
   box(
     group,
-    [HOUSE.width - 0.5, HOUSE.floorThickness, HOUSE.depth - 0.5],
+    [HOUSE.width - HOUSE.exteriorWallThickness, HOUSE.floorThickness, HOUSE.depth - HOUSE.exteriorWallThickness],
     [0, -HOUSE.floorThickness / 2, 0],
     MATERIALS.floor,
     "house-floor-slab"
