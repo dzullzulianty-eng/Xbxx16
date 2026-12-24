@@ -181,6 +181,7 @@ function init() {
   const initialCamera = camera.position.clone();
   const initialTarget = controls.target.clone();
   let roofVisible = true;
+  let upperVisible = false;
   let transparentWalls = false;
   let labelsVisible = true;
   let topView = false;
@@ -191,6 +192,14 @@ function init() {
     const button = document.getElementById("roofToggle");
     button.textContent = "Atap: " + (roofVisible ? "ON" : "OFF");
     button.classList.toggle("active", roofVisible);
+  });
+
+  document.getElementById("upperToggle").addEventListener("click", () => {
+    upperVisible = !upperVisible;
+    house.upperFloorGroup.visible = upperVisible;
+    const button = document.getElementById("upperToggle");
+    button.textContent = "Lantai atas: " + (upperVisible ? "ON" : "OFF");
+    button.classList.toggle("active", upperVisible);
   });
 
   document.getElementById("wallToggle").addEventListener("click", () => {
