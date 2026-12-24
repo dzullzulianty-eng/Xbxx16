@@ -38,7 +38,8 @@ body { background: #101510; }
 .tool-button {
   appearance: none; border: 1px solid rgba(214,220,194,.2); border-radius: 7px;
   background: rgba(16,22,17,.86); color: #d9ddce; padding: 9px 12px;
-  font: 600 11px/1.1 inherit; letter-spacing: .02em; cursor: pointer;
+  font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.1;
+  letter-spacing: .02em; cursor: pointer;
   box-shadow: 0 5px 18px rgba(0,0,0,.18); backdrop-filter: blur(8px);
   min-height: 34px;
 }
